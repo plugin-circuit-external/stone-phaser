@@ -1,5 +1,7 @@
 # Stone phaser
 
+This fork is a modified version: it adds a WebAssembly build ([WebCLAP](https://github.com/WebCLAP)) of [Stone phaser](https://github.com/jpcima/stone-phaser), see [wclap/NOTES.md](wclap/NOTES.md). It is not an official build.
+
 [![Build Status](https://travis-ci.com/jpcima/stone-phaser.svg?branch=master)](https://travis-ci.com/jpcima/stone-phaser)
 
 A classic analog phaser effect

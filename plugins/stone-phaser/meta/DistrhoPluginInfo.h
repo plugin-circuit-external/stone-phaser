@@ -12,7 +12,12 @@
 #define DISTRHO_PLUGIN_NAME "Stone phaser"
 #define DISTRHO_PLUGIN_URI "http://jpcima.sdf1.org/lv2/stone-phaser"
 
-// #define DISTRHO_PLUGIN_HAS_UI 1
+#define DISTRHO_PLUGIN_CLAP_ID "org.sdf1.jpcima.stone-phaser"
+#define DISTRHO_PLUGIN_CLAP_FEATURES "audio-effect", "phaser", "mono"
+
+#define DISTRHO_PLUGIN_HAS_UI 1
+#define DISTRHO_UI_DEFAULT_WIDTH 400
+#define DISTRHO_UI_DEFAULT_HEIGHT 510
 
 #define DISTRHO_PLUGIN_IS_RT_SAFE 1
 #define DISTRHO_PLUGIN_NUM_INPUTS 1

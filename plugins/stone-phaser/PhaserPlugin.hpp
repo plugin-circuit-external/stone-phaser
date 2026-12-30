@@ -10,6 +10,7 @@
 #include "DistrhoPlugin.hpp"
 #include "StonePhaserDsp.hpp"
 #include <memory>
+#include <vector>
 
 // -----------------------------------------------------------------------
 
@@ -86,6 +87,8 @@ protected:
     // Optional callback to inform the plugin about a sample rate change.
     void sampleRateChanged(double newSampleRate) override;
 
+    void bufferSizeChanged(uint32_t newBufferSize) override;
+
     // -------------------------------------------------------------------
     // Process
 
@@ -99,6 +102,7 @@ protected:
 private:
     StonePhaserDsp fDsp;
     bool fTrueBypass = false;
+    std::vector<float> fInputs[DISTRHO_PLUGIN_NUM_INPUTS];
 
     DISTRHO_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PhaserPlugin)
 };

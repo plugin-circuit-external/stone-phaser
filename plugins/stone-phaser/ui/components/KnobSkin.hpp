@@ -13,5 +13,6 @@ public:
 private:
     cairo_surface_u fSurface;
     unsigned fImageCount = 0;
+    double fScale = 1.0; // pixels of the image for one of the editor
     std::unique_ptr<cairo_surface_u[]> fSubSurface;
 };

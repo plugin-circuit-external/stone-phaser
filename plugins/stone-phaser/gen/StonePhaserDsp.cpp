@@ -940,9 +940,18 @@ class mydsp : public dsp {
 				output0[i] = FAUSTFLOAT(((((float(input0[i]) * fRec0[i]) + (fRec1[i] * fRec16[i])) * fRec17[i]) + (float(input0[i]) * (1.0f - fRec17[i]))));
 			}
 		}
+		/* Without this, WebAssembly would calculate with denormal numbers for ever after the sound or a value has faded to 0 */
+		for (float* rec : {fRec0_perm, fRec6_perm, fRec8_perm, fRec7_perm, fRec10_perm, fRec9_perm, fRec11_perm, fRec12_perm, fRec14_perm, fRec13_perm, fRec5_perm, fRec4_perm, fRec3_perm, fRec2_perm, fRec1_perm, fRec16_perm, fRec17_perm}) {
+			for (int l = 0; (l < 4); l = (l + 1)) {
+				if (std::fabs(rec[l]) < 1e-20f) {
+					rec[l] = 0.0f;
+				}
+			}
+		}
 	}
 
 };
+
 FAUSTPP_END_NAMESPACE
 
 

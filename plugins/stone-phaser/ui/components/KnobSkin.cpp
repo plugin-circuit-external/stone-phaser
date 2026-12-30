@@ -1,5 +1,7 @@
 #include "KnobSkin.hpp"
 #include <cassert>
+#include <cmath>
+#include <stdexcept>
 
 KnobSkin::KnobSkin(cairo_surface_t *surface, unsigned imageCount)
 {
@@ -12,6 +14,7 @@ KnobSkin::KnobSkin(cairo_surface_t *surface, unsigned imageCount)
     cairo_surface_u *subSurface = new cairo_surface_u[imageCount];
     fSubSurface.reset(subSurface);
     fImageCount = imageCount;
+    cairo_surface_get_device_scale(surface, &fScale, &fScale);
 
     cairo_format_t fmt = cairo_image_surface_get_format(surface);
     unsigned char *d = cairo_image_surface_get_data(surface);
@@ -41,6 +44,7 @@ KnobSkin::KnobSkin(cairo_surface_t *surface, unsigned imageCount)
             sub = cairo_image_surface_create_for_data(d + i * (4 * w), fmt, w, h, s);
         if (!surface)
             throw std::runtime_error("cannot extract skin image region");
+        cairo_surface_set_device_scale(sub, fScale, fScale);
         subSurface[i].reset(sub);
     }
 }
@@ -61,10 +65,10 @@ cairo_surface_t *KnobSkin::getImageForRatio(double ratio) const
 
 unsigned KnobSkin::getWidth() const
 {
-    return cairo_image_surface_get_width(fSubSurface[0].get());
+    return std::lround(cairo_image_surface_get_width(fSubSurface[0].get()) / fScale);
 }
 
 unsigned KnobSkin::getHeight() const
 {
-    return cairo_image_surface_get_height(fSubSurface[0].get());
+    return std::lround(cairo_image_surface_get_height(fSubSurface[0].get()) / fScale);
 }

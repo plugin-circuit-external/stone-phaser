@@ -26,8 +26,7 @@ static std::unique_ptr<KnobSkin> sSkinLed;
 
 //------------------------------------------------------------------------------
 PhaserUI::PhaserUI()
-    : UI(cairo_image_surface_get_width(sImgBackground.get()),
-         cairo_image_surface_get_height(sImgBackground.get())),
+    : UI(DISTRHO_UI_DEFAULT_WIDTH, DISTRHO_UI_DEFAULT_HEIGHT, true),
       fParameters(new DISTRHO::Parameter[StonePhaserDsp::NumActives]),
       fSliderForParameter(new SkinSlider *[StonePhaserDsp::NumActives]()),
       fToggleButtonForParameter(new SkinToggleButton *[StonePhaserDsp::NumActives]()),
@@ -41,8 +40,7 @@ PhaserUI::PhaserUI()
     for (uint32_t index = 0; index < StonePhaserDsp::NumActives; ++index)
         InitParameter(index, fParameters[index]);
 
-    int wFull = getWidth();
-    // int hFull = getHeight();
+    int wFull = DISTRHO_UI_DEFAULT_WIDTH;
 
     int wSmallKnob = sSkinSmallKnob->getWidth();
     int wLargeKnob = sSkinLargeKnob->getWidth();
@@ -84,6 +82,8 @@ PhaserUI::PhaserUI()
     createToggleButtonForParameter(StonePhaserDsp::p_bypass, {(wFull - wFootswitch) / 2, 294, 0, 0}, *sSkinFootswitch, true);
 
     createIndicatorForParameter(StonePhaserDsp::p_bypass, {290, 190, 0, 0}, *sSkinLed, true);
+
+    createSubWidget<PictureEnd>(this); // the last one
 }
 
 PhaserUI::~PhaserUI()
@@ -92,7 +92,7 @@ PhaserUI::~PhaserUI()
 
 void PhaserUI::onDisplay()
 {
-    cairo_t *cr = static_cast<const CairoGraphicsContext &>(getGraphicsContext()).handle;
+    WidgetDrawing cr(*this);
 
     cairo_set_source_rgb(cr, 0.0, 0.0, 0.0);
     cairo_paint(cr);

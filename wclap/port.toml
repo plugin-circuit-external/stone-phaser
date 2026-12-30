@@ -1,0 +1,49 @@
+title = "Stone Phaser"
+description = "Analog phaser with a colour switch, similar to the Small Stone"
+authors = ["Jean Pierre Cimalando"]
+license = "BSL-1.0"
+homepage = "https://github.com/jpcima/stone-phaser"
+version = "0.1.2" # of the module, as getVersion() says. The commit is newer than the tag v0.1.2
+
+[bundle.stone-phaser]
+title = "Stone Phaser"
+description = "Mono analog phaser with a colour switch, similar to the Small Stone"
+
+[bundle.stone-phaser-stereo]
+title = "Stone Phaser Stereo"
+description = "Stereo analog phaser with a colour switch, similar to the Small Stone"
+
+[upstream]
+repository = "https://github.com/jpcima/stone-phaser"
+commit = "f057ea5c1e368d6cd937f4e359a9514ac72fe902" # the newest, of 2022
+changes = "Built for WebAssembly with a newer DPF, with the editor as a separate web module that draws without Cairo. Bad input samples and levels above 40 dBFS don't reach the filters or the host."
+
+[[component]]
+name = "Cooper Hewitt"
+kind = "font"
+license = "OFL-1.1"
+url = "https://www.cooperhewitt.org/open-source-at-cooper-hewitt/cooper-hewitt-the-typeface-by-chester-jenkins/"
+copyright = ["Copyright (c) 2014, Cooper Hewitt Smithsonian Design Museum (cooperhewitt.org)"]
+notice = ["kit:licenses/fonts/OFL-1.1.txt"]
+
+[[component]]
+name = "MOD SDK artwork (knob, footswitch and light)"
+kind = "artwork"
+license = "GPL-3.0-only"
+url = "https://github.com/mod-audio/mod-sdk"
+copyright = ["The authors of the MOD SDK, among them Markus Schmidt, who committed these pictures"]
+notice = ["wclap/mod-sdk-LICENSE.txt"]
+
+[[component]]
+name = "Stone Phaser artwork (pedal and colour switch)"
+kind = "artwork"
+license = "BSL-1.0"
+url = "https://github.com/jpcima/stone-phaser"
+copyright = ["Copyright (C) 2019 Jean Pierre Cimalando"]
+notice = ["LICENSE"]
+
+[[component]]
+name = "Faust libraries (in the generated DSP)"
+license = "MIT AND LGPL-2.1-or-later WITH LGPL-3.0-linking-exception" # their exceptions allow any licence for compiled code
+url = "https://github.com/grame-cncm/faustlibraries"
+notice = ["wclap/faustlibraries-LICENSE.txt"]

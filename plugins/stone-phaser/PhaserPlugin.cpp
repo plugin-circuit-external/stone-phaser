@@ -9,6 +9,7 @@
 #include "PhaserPlugin.hpp"
 #include "PhaserShared.hpp"
 #include "blink/DenormalDisabler.h"
+#include <algorithm>
 #include <cmath>
 #include <cstring>
 
@@ -23,6 +24,7 @@ PhaserPlugin::PhaserPlugin()
     : Plugin(StonePhaserDsp::NumActives, 0, 0)
 {
     fDsp.init(getSampleRate());
+    bufferSizeChanged(getBufferSize());
 }
 
 PhaserPlugin::~PhaserPlugin()
@@ -46,6 +48,12 @@ void PhaserPlugin::initParameter(uint32_t index, DISTRHO::Parameter &parameter)
 void PhaserPlugin::sampleRateChanged(double newSampleRate)
 {
     fDsp.init(newSampleRate);
+}
+
+void PhaserPlugin::bufferSizeChanged(uint32_t newBufferSize)
+{
+    for (std::vector<float> &input : fInputs)
+        input.resize(newBufferSize);
 }
 
 /**
@@ -101,11 +109,25 @@ void PhaserPlugin::run(const float **inputs, float **outputs, uint32_t frames)
 
     WebCore::DenormalDisabler dd;
 
+    // A single infinite or not-a-number sample would stay in the feedback for ever
+    for (unsigned i = 0; i < DISTRHO_PLUGIN_NUM_INPUTS; ++i) {
+        std::transform(inputs[i], inputs[i] + frames, fInputs[i].begin(), [](float x) {
+            return std::isfinite(x) ? std::clamp(x, -100.0f, 100.0f) : 0.0f;
+        });
+    }
+
 #if DISTRHO_PLUGIN_NUM_INPUTS == 1
-    dsp.process(inputs[0], outputs[0], frames);
+    dsp.process(fInputs[0].data(), outputs[0], frames);
 #elif DISTRHO_PLUGIN_NUM_INPUTS == 2
-    dsp.process(inputs[0], inputs[1], outputs[0], outputs[1], frames);
+    dsp.process(fInputs[0].data(), fInputs[1].data(), outputs[0], outputs[1], frames);
 #endif
+
+    // 40 dBFS: hosts take more for a fault
+    const float limit = std::nextafter(100.0f, 0.0f);
+    for (unsigned i = 0; i < DISTRHO_PLUGIN_NUM_OUTPUTS; ++i) {
+        for (uint32_t n = 0; n < frames; ++n)
+            outputs[i][n] = std::clamp(outputs[i][n], -limit, limit);
+    }
 }
 
 // -----------------------------------------------------------------------
