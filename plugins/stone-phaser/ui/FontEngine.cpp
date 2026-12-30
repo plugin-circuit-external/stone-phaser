@@ -26,6 +26,10 @@ void FontEngine::drawInBox(cairo_t *cr, const char *text, const Font &font, cons
     double w = box.w;
     double h = box.h;
 
+    // The top and bottom of the font's lines. NanoVG's own alignment adds the line gap to them.
+    const double ascender = 0.75 * font.size;
+    const double descender = -0.25 * font.size;
+
     int textalign;
 
     switch (align & (AlignLeft|AlignRight)) {
@@ -44,15 +48,13 @@ void FontEngine::drawInBox(cairo_t *cr, const char *text, const Font &font, cons
 
     switch (align & (AlignTop|AlignBottom)) {
     default:
-        textalign |= NanoVG::ALIGN_MIDDLE;
-        y += 0.5 * h;
+        y += 0.5 * h + 0.5 * (ascender + descender);
         break;
     case AlignTop:
-        textalign |= (align & AlignInside) ? NanoVG::ALIGN_TOP : NanoVG::ALIGN_BOTTOM;
+        y += (align & AlignInside) ? ascender : descender;
         break;
     case AlignBottom:
-        textalign |= (align & AlignInside) ? NanoVG::ALIGN_BOTTOM : NanoVG::ALIGN_TOP;
-        y += h;
+        y += h + ((align & AlignInside) ? descender : ascender);
         break;
     }
 
@@ -62,6 +64,6 @@ void FontEngine::drawInBox(cairo_t *cr, const char *text, const Font &font, cons
     vg.fillColor(c.r, c.g, c.b, c.a);
     vg.textLetterSpacing(font.spacing);
     vg.fontBlur(font.blur);
-    vg.textAlign(textalign);
+    vg.textAlign(textalign | NanoVG::ALIGN_BASELINE);
     vg.text(x, y, text, nullptr);
 }

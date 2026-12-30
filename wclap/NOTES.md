@@ -16,19 +16,20 @@ The plugin is under the Boost Software License 1.0. The pictures of the knob, th
 [MOD SDK](https://github.com/mod-audio/mod-sdk) (`knobs/lata/lata.png`, `pedals/footswitch.png`, `pedals/red-light-on.png` and `-off.png`), which is
 under the GPL 3. The original doesn't mention it. So the bundle as a whole is under the terms of the GPL 3; the code alone stays under Boost's.
 
-The phaser is written in Faust (`dsp/`), under CC0 or Boost's licence. The generated code (`plugins/*/gen`) contains functions of Faust's libraries:
-`fi.iir` is under the MIT-style STK licence, those of `basics`, `maths`, `oscillators` and `signals` under the LGPL with an exception that allows any
-licence for generated code. The font is Cooper Hewitt, under the SIL Open Font License.
+The phaser is written in Faust (`dsp/`), under CC0 or Boost's licence. The generated code (`plugins/*/gen`) contains functions of Faust's libraries.
+Under the MIT-style STK licence are those by Julius O. Smith III (`fi.iir`, `fi.fir`, `ba.tau2pole`, `ba.midikey2hz`, `ba.hz2midikey`, `si.smooth`) and
+by Bart Brouns (`os.lf_sawpos`). Those by GRAME (`ba.if`, `ba.time`, `si.interpolate` and five of `maths`) are under the LGPL with an exception that
+allows any licence for generated code. The font is Cooper Hewitt, under the SIL Open Font License.
 
 ## What works
 
 Tried by script in the kit's test page, in Chromium, and partly in Firefox and WebKit: every knob by mouse and wheel, the colour switch, the
 footswitch with its light, saving and loading the state with the editor open and after reopening it, damaged states, all of it with the audio stopped, too.
-The picture is the original's, drawn with Cairo, except for shades at the edges of the frame and the letters "JPC". On sharp screens it's sharper.
+The picture is the original's, drawn with Cairo, except for shades at the edges of the frame around "JPC". On sharp screens it's sharper.
 
-`module.wasm` was compared with the original's engine, built natively without `-ffast-math` and with the same maths library: 90 scenes with default,
-random and moving settings at 44.1 to 192 kHz differ by less than -430 dB. The original's own builds use `-ffast-math`. Such a build differs
-from ours by -60 dB on average and up to -15 dB, from its own build without that option just as much.
+`module.wasm` was compared with the original's engine, built natively without `-ffast-math` and with the same maths library: 600 scenes with default,
+random and moving settings at 44.1 to 192 kHz differ by less than -420 dB. The original's own builds use `-ffast-math`. Such a build differs
+from ours by -60 dB on average, but up to -8 dB in mono and -6 dB in stereo with some random settings, from its own build without that option just as much.
 
 ## What was repaired
 
@@ -49,7 +50,8 @@ Not tested: a native host, touch.
 
 - DPF is updated from 86a621b to 461ea6d, which has CLAP and which the kit needs.
 - The editor's drawing code is written for Cairo. `cairo/` has the few functions of it that are used, drawn with DPF's NanoVG, and scales the images as
-  Cairo does. The text goes through NanoVG too (`FontEngine`). All widgets are drawn in one NanoVG frame, which `PictureEnd` ends.
+  Cairo does. The text goes through NanoVG too (`FontEngine`, with the line
+  heights of Cooper Hewitt written in, as NanoVG would put "JPC" a pixel lower). All widgets are drawn in one NanoVG frame, which `PictureEnd` ends.
 - `KnobSkin` can hold images with more pixels than their size, for sharp screens.
 - A CLAP id, features, the editor and its size in `DistrhoPluginInfo.h`.
 - `PhaserPlugin::run` and the end of `compute` in `plugins/*/gen/StonePhaserDsp.cpp`, for the repairs above. Generate those files anew, and the
